@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: forge-acp-hub
+    runtime: node
+    plan: starter
+    buildCommand: npm ci && npx prisma generate && npm run build
+    startCommand: npx prisma migrate deploy && npm run db:seed:bootstrap && npm run start -- --hostname 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    disk:
+      name: forge-acp-hub-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATABASE_URL
+        value: file:/var/data/dev.db
+      - key: STORAGE_ROOT
+        value: /var/data/storage
