@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawn, type ChildProcess } from "node:child_process";
-import { createWriteStream } from "node:fs";
+import { createWriteStream, type WriteStream } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import process from "node:process";
@@ -19,6 +19,7 @@ const devServerLogPath = path.join(outputDir, "e2e-dev-server.log");
 type ManagedServer = {
   child: ChildProcess | null;
   startedByScript: boolean;
+  logStream?: WriteStream;
 };
 
 function escapeRegExp(value: string) {
@@ -111,6 +112,7 @@ async function ensureServer(): Promise<ManagedServer> {
     ["run", "dev", "--", "--hostname", "127.0.0.1", "--port", "3000"],
     {
       cwd: projectRoot,
+      detached: process.platform !== "win32",
       stdio: ["ignore", "pipe", "pipe"],
     },
   );
@@ -123,7 +125,46 @@ async function ensureServer(): Promise<ManagedServer> {
   return {
     child,
     startedByScript: true,
+    logStream,
   };
+}
+
+async function waitForChildExit(child: ChildProcess, timeoutMs: number) {
+  if (child.exitCode !== null) {
+    return true;
+  }
+
+  return new Promise<boolean>((resolve) => {
+    const timeout = setTimeout(() => {
+      cleanup();
+      resolve(false);
+    }, timeoutMs);
+
+    const onExit = () => {
+      cleanup();
+      resolve(true);
+    };
+
+    const cleanup = () => {
+      clearTimeout(timeout);
+      child.off("exit", onExit);
+    };
+
+    child.once("exit", onExit);
+  });
+}
+
+async function closeServerLog(server: ManagedServer) {
+  server.child?.stdout?.destroy();
+  server.child?.stderr?.destroy();
+
+  if (!server.logStream) {
+    return;
+  }
+
+  await new Promise<void>((resolve) => {
+    server.logStream?.end(() => resolve());
+  });
 }
 
 async function stopServer(server: ManagedServer) {
@@ -144,14 +185,30 @@ async function stopServer(server: ManagedServer) {
       killer.once("error", () => resolve());
     });
 
+    await waitForChildExit(server.child, 5_000);
+    await closeServerLog(server);
     return;
   }
 
-  server.child.kill("SIGTERM");
-  await new Promise<void>((resolve) => {
-    server.child?.once("exit", () => resolve());
-    setTimeout(() => resolve(), 5_000);
-  });
+  try {
+    process.kill(-server.child.pid, "SIGTERM");
+  } catch {
+    server.child.kill("SIGTERM");
+  }
+
+  const stoppedGracefully = await waitForChildExit(server.child, 5_000);
+
+  if (!stoppedGracefully) {
+    try {
+      process.kill(-server.child.pid, "SIGKILL");
+    } catch {
+      server.child.kill("SIGKILL");
+    }
+
+    await waitForChildExit(server.child, 5_000);
+  }
+
+  await closeServerLog(server);
 }
 
 async function waitForVisible(locator: Locator) {
