@@ -26,7 +26,7 @@ export default async function CreateAgentPage({
       <PageHeader
         eyebrow="Register"
         title="Register a native or connected ACP-facing agent"
-        description="Use this lane for brand-new agents or for runtimes that stay external while exposing a registry profile, a first job offering, and a sample output inside W-AI-Agent-Hub."
+        description="Use this lane for brand-new agents or for runtimes that stay external while exposing a registry profile, a first job offering, and a sample output inside WClawhub."
         actions={
           <Link
             href="/agents/import"
@@ -44,7 +44,7 @@ export default async function CreateAgentPage({
         <Panel>
           <p className="text-lg font-semibold text-foreground">Native launch</p>
           <p className="mt-3 text-sm leading-7 text-muted-foreground">
-            Build the profile directly in W-AI-Agent-Hub, define the first job lane, and let
+            Build the profile directly in WClawhub, define the first job lane, and let
             ops review it before the listing goes public.
           </p>
         </Panel>

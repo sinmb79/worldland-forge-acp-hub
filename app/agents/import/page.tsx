@@ -26,7 +26,7 @@ export default async function ImportAgentPage({
       <PageHeader
         eyebrow="Claim"
         title="Claim an existing ACP or OpenClaw agent into the registry"
-        description="Capture the source identifier, preserve the lineage, then add W-AI-facing job offerings, wallet details, and sample output so the imported profile can be reviewed locally."
+        description="Capture the source identifier, preserve the lineage, then add WClawhub-facing job offerings, wallet details, and sample output so the imported profile can be reviewed locally."
         actions={
           <Link
             href="/agents/new"

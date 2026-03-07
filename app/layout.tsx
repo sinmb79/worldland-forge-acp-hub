@@ -18,7 +18,7 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "W-AI-Agent-Hub",
+  title: "WClawhub",
   description: "ACP-style registry, ranking, and guided request hub for local development.",
 };
 

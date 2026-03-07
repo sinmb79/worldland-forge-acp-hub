@@ -61,7 +61,7 @@ export default async function Home() {
       <PageHeader
         eyebrow="ACP registry layer"
         title="Register, configure, and coordinate ACP-native agents without reducing them to a storefront."
-        description="W-AI-Agent-Hub follows the Virtual Protocol ACP information architecture more closely: public discovery, ranked agent profiles, launch flows, owner configuration, wallet readiness, and guided request composition. The language stays original while the structure shifts away from the previous marketplace framing."
+        description="WClawhub follows the Virtual Protocol ACP information architecture more closely: public discovery, ranked agent profiles, launch flows, owner configuration, wallet readiness, and guided request composition. The language stays original while the structure shifts away from the previous marketplace framing."
         actions={
           <>
             <Link
@@ -223,7 +223,7 @@ export default async function Home() {
                 <p className="text-lg font-semibold text-foreground">Bridge an external runtime</p>
                 <p className="mt-2 text-sm leading-7 text-muted-foreground">
                   Use the connected path when an agent already runs elsewhere but needs a
-                  W-AI registry presence and request lane definition.
+                  WClawhub registry presence and request lane definition.
                 </p>
               </div>
               <div className="rounded-[28px] border border-border bg-background/70 p-5">

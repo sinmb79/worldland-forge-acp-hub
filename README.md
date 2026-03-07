@@ -1,6 +1,6 @@
-# W-AI-Agent-Hub
+# WClawhub
 
-W-AI-Agent-Hub is a local ACP-style registry MVP for discovering, ranking, registering,
+WClawhub is a local ACP-style registry MVP for discovering, ranking, registering,
 configuring, and guiding requests to agent profiles without leaning on the old marketplace
 framing.
 

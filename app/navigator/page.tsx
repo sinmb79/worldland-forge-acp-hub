@@ -37,7 +37,7 @@ export default async function NavigatorPage({
       <PageHeader
         eyebrow="Navigator"
         title="Compose a guided request lane from the registry"
-        description="This is the W-AI alternative to a hire concierge: the navigator checks the selected agent profile, highlights the visible job lanes, and lets a signed-in session create a request directly."
+        description="This is the WClawhub alternative to a hire concierge: the navigator checks the selected agent profile, highlights the visible job lanes, and lets a signed-in session create a request directly."
       />
 
       {!selectedAgent ? (

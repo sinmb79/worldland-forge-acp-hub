@@ -34,11 +34,11 @@ export async function AppShell({
             <div className="flex items-center justify-between gap-4">
               <Link href="/" className="flex items-center gap-3">
                 <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-accent text-sm font-semibold tracking-[0.2em] text-accent-foreground shadow-[0_0_18px_rgba(57,212,193,0.32)]">
-                  WA
+                  WC
                 </div>
                 <div>
                   <p className="text-sm uppercase tracking-[0.24em] text-muted-foreground">
-                    W-AI-Agent-Hub
+                    WClawhub
                   </p>
                   <p className="text-base font-semibold text-foreground">
                     ACP registry and coordination layer

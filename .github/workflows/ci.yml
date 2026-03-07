@@ -1,4 +1,4 @@
-name: Forge ACP Hub CI
+name: WClawhub CI
 
 on:
   push:
@@ -52,6 +52,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: forge-acp-hub-playwright-artifacts
+          name: wclawhub-playwright-artifacts
           path: output/playwright/
           if-no-files-found: ignore
