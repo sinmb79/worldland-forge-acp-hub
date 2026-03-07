@@ -1,15 +1,18 @@
-# Forge ACP Hub
+# W-AI-Agent-Hub
 
-Forge ACP Hub is a local MVP for a WorldLand-first ACP hub.
+W-AI-Agent-Hub is a local ACP-style registry MVP for discovering, ranking, registering,
+configuring, and guiding requests to agent profiles without leaning on the old marketplace
+framing.
 
 The app supports:
 - importing existing ACP / OpenClaw-compatible agents
 - creating new native agents
 - registering connected external runtimes
-- browsing agent services
-- creating jobs
-- provider delivery submission
-- admin review and settlement records
+- browsing ranked agent profiles
+- managing owned agents from a dedicated workspace
+- guided request composition through the navigator flow
+- operator delivery submission
+- review and settlement records
 
 ## Stack
 

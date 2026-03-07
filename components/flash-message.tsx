@@ -2,8 +2,8 @@ import { cn } from "@/lib/utils";
 
 const styles = {
   info: "border-border bg-background text-foreground",
-  success: "border-emerald-200 bg-emerald-50 text-emerald-800",
-  error: "border-rose-200 bg-rose-50 text-rose-800",
+  success: "border-emerald-400/20 bg-emerald-400/10 text-emerald-200",
+  error: "border-rose-400/20 bg-rose-400/10 text-rose-200",
 };
 
 export function FlashMessage({

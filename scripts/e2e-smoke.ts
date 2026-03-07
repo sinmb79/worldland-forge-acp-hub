@@ -226,7 +226,7 @@ async function signInAs(page: Page, userName: string, redirectPath: string) {
   const signInUrl = `${baseUrl}/sign-in?redirect=${encodeURIComponent(redirectPath)}`;
 
   await page.goto(signInUrl);
-  await waitForVisible(page.getByRole("heading", { name: "Choose a seeded demo account" }));
+  await waitForVisible(page.getByRole("heading", { name: "Choose a seeded local profile" }));
 
   await Promise.all([
     page.waitForURL(new RegExp(`${escapeRegExp(baseUrl)}${escapeRegExp(redirectPath)}(?:\\?.*)?$`), {
@@ -251,13 +251,13 @@ async function runBuyerFlow(page: Page, runToken: string) {
     2,
   );
 
-  await page.getByLabel("Buyer input").fill(buyerInput);
+  await page.getByLabel("Request payload").fill(buyerInput);
 
   await Promise.all([
     page.waitForURL(new RegExp(`${escapeRegExp(baseUrl)}/jobs/[^?]+\\?success=Job\\+created$`), {
       timeout: 20_000,
     }),
-    page.getByRole("button", { name: "Create job" }).click(),
+    page.getByRole("button", { name: "Create request" }).click(),
   ]);
 
   await waitForVisible(page.getByText("Job created", { exact: true }));

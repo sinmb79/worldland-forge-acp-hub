@@ -10,7 +10,7 @@ export function Panel({
   return (
     <section
       className={cn(
-        "rounded-[28px] border border-border bg-surface px-6 py-6 shadow-[0_12px_30px_rgba(22,36,27,0.05)]",
+        "rounded-[30px] border border-border bg-surface px-6 py-6 shadow-[0_24px_60px_rgba(3,12,26,0.35)] backdrop-blur",
         className,
       )}
     >

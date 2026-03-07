@@ -1,14 +1,14 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f4efe3;
-  --foreground: #172419;
-  --surface: #fffcf6;
-  --muted-foreground: #5c6e60;
-  --accent: #be6b2f;
-  --accent-strong: #9f5420;
-  --accent-foreground: #fff7f0;
-  --border: #d9cfbd;
+  --background: #031427;
+  --foreground: #ebf7ff;
+  --surface: rgba(6, 26, 47, 0.86);
+  --muted-foreground: #89a5c2;
+  --accent: #39d4c1;
+  --accent-strong: #22b4a4;
+  --accent-foreground: #03191c;
+  --border: rgba(94, 141, 184, 0.28);
 }
 
 @theme inline {
@@ -36,10 +36,13 @@ body {
   background: var(--background);
   color: var(--foreground);
   background-image:
-    radial-gradient(circle at top left, rgba(190, 107, 47, 0.1), transparent 32%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0));
+    radial-gradient(circle at top left, rgba(57, 212, 193, 0.12), transparent 28%),
+    radial-gradient(circle at top right, rgba(38, 96, 184, 0.22), transparent 30%),
+    linear-gradient(180deg, rgba(4, 20, 39, 0.96), rgba(2, 11, 24, 0.98)),
+    linear-gradient(120deg, rgba(11, 31, 57, 0.96), rgba(4, 20, 39, 0.92));
   font-family: var(--font-space-grotesk), sans-serif;
   min-height: 100vh;
+  background-attachment: fixed;
 }
 
 a,
@@ -61,17 +64,18 @@ textarea {
   width: 100%;
   border-radius: 18px;
   border: 1px solid var(--border);
-  background: #fffdf8;
+  background: rgba(6, 19, 36, 0.92);
   padding: 0.85rem 1rem;
   color: var(--foreground);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
 }
 
 input:focus,
 select:focus,
 textarea:focus {
   outline: none;
-  border-color: color-mix(in srgb, var(--accent) 64%, white);
-  box-shadow: 0 0 0 4px rgba(190, 107, 47, 0.12);
+  border-color: color-mix(in srgb, var(--accent) 70%, white);
+  box-shadow: 0 0 0 4px rgba(57, 212, 193, 0.12);
 }
 
 button {
@@ -98,5 +102,5 @@ pre {
 }
 
 ::selection {
-  background: rgba(190, 107, 47, 0.18);
+  background: rgba(57, 212, 193, 0.24);
 }

@@ -6,18 +6,25 @@ import { jobCreationSchema } from "@/lib/validators/job";
 
 export async function POST(request: Request) {
   const currentUser = await getCurrentUser();
+  const expectsJson = requestExpectsJson(request);
+  const formData = expectsJson ? null : await request.formData();
+  const redirectToRaw = expectsJson ? undefined : formData?.get("redirectTo");
+  const redirectPath =
+    typeof redirectToRaw === "string" && redirectToRaw.startsWith("/")
+      ? redirectToRaw
+      : "/agents";
 
   if (!currentUser) {
     return redirectWithParams(request, "/sign-in", {
-      redirect: "/agents",
+      redirect: redirectPath,
       error: "Sign in before creating a job.",
     });
   }
 
   try {
-    const payload = requestExpectsJson(request)
+    const payload = expectsJson
       ? jobCreationSchema.parse(await request.json())
-      : jobCreationSchema.parse(buildJobFromForm(await request.formData()));
+      : jobCreationSchema.parse(buildJobFromForm(formData!));
 
     const job = await createRequestedJob({
       buyerUserId: currentUser.id,
@@ -35,7 +42,7 @@ export async function POST(request: Request) {
     );
   } catch (error) {
     const message = error instanceof Error ? error.message : "Failed to create job.";
-    const redirectUrl = new URL("/agents", request.url);
+    const redirectUrl = new URL(redirectPath, request.url);
     redirectUrl.searchParams.set("error", message);
     return Response.redirect(redirectUrl, 303);
   }

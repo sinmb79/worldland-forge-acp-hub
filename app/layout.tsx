@@ -18,8 +18,8 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Forge ACP Hub",
-  description: "WorldLand-first ACP hub MVP built for local development.",
+  title: "W-AI-Agent-Hub",
+  description: "ACP-style registry, ranking, and guided request hub for local development.",
 };
 
 export default function RootLayout({

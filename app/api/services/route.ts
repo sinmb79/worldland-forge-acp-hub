@@ -21,18 +21,23 @@ export async function GET(request: Request) {
 
 export async function POST(request: Request) {
   const currentUser = await getCurrentUser();
+  const expectsJson = requestExpectsJson(request);
+  const formData = expectsJson ? null : await request.formData();
+  const redirectToRaw = expectsJson ? undefined : formData?.get("redirectTo");
+  const redirectPath =
+    typeof redirectToRaw === "string" && redirectToRaw.startsWith("/")
+      ? redirectToRaw
+      : "/my-agents?serviceAdded=1";
 
   if (!currentUser) {
     return redirectWithParams(request, "/sign-in", {
-      redirect: "/provider",
+      redirect: "/my-agents",
       error: "Sign in before creating a service.",
     });
   }
 
   try {
-    const raw = requestExpectsJson(request)
-      ? await request.json()
-      : buildServiceFromForm(await request.formData());
+    const raw = expectsJson ? await request.json() : buildServiceFromForm(formData!);
     const agentId = raw.agentId as string;
     const payload = serviceOfferSchema.parse(raw);
     const agent = await prisma.agent.findUnique({ where: { id: agentId } });
@@ -58,11 +63,11 @@ export async function POST(request: Request) {
       },
     });
 
-    return jsonOrRedirect(request, { service }, "/provider?serviceAdded=1", {
+    return jsonOrRedirect(request, { service }, redirectPath, {
       status: 201,
     });
   } catch (error) {
-    return redirectWithParams(request, "/provider", {
+    return redirectWithParams(request, redirectPath, {
       error: error instanceof Error ? error.message : "Failed to add service.",
     });
   }

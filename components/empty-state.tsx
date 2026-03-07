@@ -12,7 +12,7 @@ export function EmptyState({
   actionLabel?: string;
 }>) {
   return (
-    <div className="rounded-[28px] border border-dashed border-border bg-surface px-6 py-10 text-center">
+    <div className="rounded-[30px] border border-dashed border-border bg-surface px-6 py-10 text-center">
       <h3 className="text-xl font-semibold text-foreground">{title}</h3>
       <p className="mx-auto mt-3 max-w-xl text-sm leading-7 text-muted-foreground">
         {description}

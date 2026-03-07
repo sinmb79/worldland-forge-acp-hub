@@ -24,7 +24,7 @@ export async function POST(request: Request) {
     return jsonOrRedirect(
       request,
       { agent },
-      "/provider?created=1",
+      "/my-agents?created=1",
       { status: 201 },
     );
   } catch (error) {
